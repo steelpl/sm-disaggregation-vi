@@ -32,6 +32,10 @@ days earlier, or 365 - k days for a run that starts on 1 Jan 2010. That puts it
 in 2009 for most of 2010. The VI-driven increment in the update equation is
 therefore not in step with the coarse SM it adjusts.
 
+This departs from Kim et al. (2017, IEEE GRSL, doi:10.1109/LGRS.2017.2725945).
+There the differenced form relates the change in the weighted SM mean on day t
+to the NDVI change on day t. The `'corrected'` option implements that form.
+
 Recommendation: rerun the validation with `deltaVIIndex = 'corrected'` and
 compare the metrics before reusing the results or the method.
 
@@ -43,7 +47,8 @@ of the bottom-right fine pixel. All pixels are clipped against that value. If
 that pixel is NaN (for example water), there is no upper clipping at all. The
 `'cellmax'` option uses the maximum theta_s in the cell instead. A
 pixel-specific bound would also change the mean-matching logic (`a2`), so that
-change belongs to a method revision, not a port.
+change belongs to a method revision, not a port. The paper describes only an
+additive shift to the coarse mean and mentions no saturation constraint.
 
 ## 3. R^2 in the GA cost
 

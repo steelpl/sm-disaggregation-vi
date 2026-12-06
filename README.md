@@ -1,9 +1,15 @@
 # sm-disaggregation-vi
 
-Spatial disaggregation of coarse (0.25 deg) satellite soil moisture to 0.05 deg
-and 0.01 deg using MODIS NDVI. The method relates an exponentially weighted
-k-day mean of soil moisture to vegetation index changes. This is the code
-behind the 2016-2017 IEEE study (Seokhyeon Kim, UNSW). The repository holds:
+MATLAB code for disaggregating coarse (0.25 deg) satellite soil moisture with
+high-resolution MODIS NDVI alone, without land surface temperature. This is the
+code behind:
+
+> Kim, S., Balakrishnan, K., Liu, Y., Johnson, F., & Sharma, A. (2017).
+> Spatial disaggregation of coarse soil moisture data by using high-resolution
+> remotely sensed vegetation products. *IEEE Geoscience and Remote Sensing
+> Letters*, 14(9), 1604-1608. https://doi.org/10.1109/LGRS.2017.2725945
+
+The repository holds:
 
 * `legacy/`: an exact snapshot of the original analysis folder (MATLAB R2016a,
   345 files), kept for provenance;
@@ -13,6 +19,63 @@ behind the 2016-2017 IEEE study (Seokhyeon Kim, UNSW). The repository holds:
   and a benchmark.
 
 Private repository. Data files (`*.mat`, `*.tif`) are not versioned.
+
+## Reference publication
+
+Please cite the paper above when using this code.
+
+```bibtex
+@article{Kim2017GRSL,
+  author  = {Kim, Seokhyeon and Balakrishnan, Keerthana and Liu, Yi and
+             Johnson, Fiona and Sharma, Ashish},
+  title   = {Spatial Disaggregation of Coarse Soil Moisture Data by Using
+             High-Resolution Remotely Sensed Vegetation Products},
+  journal = {IEEE Geoscience and Remote Sensing Letters},
+  year    = {2017},
+  volume  = {14},
+  number  = {9},
+  pages   = {1604--1608},
+  doi     = {10.1109/LGRS.2017.2725945}
+}
+```
+
+**Study summary.** At each coarse cell, a time-aggregated (exponentially
+weighted, n-day) soil moisture is related linearly to NDVI. The decay
+coefficient, window length, slope and intercept are chosen to maximise R^2.
+The relation is then written in differenced form: the day-to-day change in the
+weighted mean equals the slope times the day-to-day NDVI change. Applied to
+each 0.05-deg subgrid cell with the coarse-cell parameters, it gives daily fine
+SM, which is shifted so that the subgrid mean equals the coarse value. Days
+without a full window, or with a wide confidence interval on the coarse window
+mean, fall back to distribution by the fine-to-coarse NDVI ratio. In the paper:
+
+| Item | Paper |
+|------|-------|
+| Coarse SM | ESA CCI SM merged product v02.2, daily, 0.25 deg |
+| Vegetation | MODIS MOD13Q1 NDVI (16-day), resampled to 0.25 and 0.05 deg, gap-filled by 3-D DCT-PLS (`smoothn`, s = 1e-6), linearly interpolated to daily |
+| Period | January 2010 to December 2011, plus one year of warm-up data |
+| Evaluation | ISMN stations, shallowest layer: CONUS (177 stations) and REMEDHUS, Spain (17 stations) |
+| Benchmark | VTCI-based disaggregation (Peng, Niesel and Loew, 2015), which also needs LST |
+
+**Paper vs code.**
+
+| Paper element | Code |
+|---------------|------|
+| Weighted SM mean, linear NDVI relation, parameters by max R^2 | `smd.weighted_avg`, `smd.r2_legacy`, `smd.fit_params_ga` (GA) |
+| Differenced form applied to subgrid cells | `smd.disaggregate_cell` |
+| Mean-matching to the coarse value | `smd.bias_correct` |
+| Warm-up, confidence-interval fallback, NDVI-ratio fallback | `smd.disaggregate_cell`, `smd.ci_halfwidth` |
+| NDVI gap filling and daily interpolation | `smd.vi_to_daily` (`external/smoothn.m`) |
+
+Points where the code goes beyond, or differs from, the paper:
+
+* The paper's differenced form uses the NDVI change of the same day. The
+  legacy code takes it at the wrong time step (known issue 1 below), so the
+  published results may not reflect the method as described.
+* The mean-matching in the code is iterative and clips values to [0, theta_s]
+  using a saturated soil moisture field. The paper describes no saturation
+  constraint.
+* The code also produces 0.01-deg output (`FINE`); the paper reports 0.05 deg only.
 
 ## Quick start
 
@@ -93,7 +156,8 @@ See `docs/KNOWN_ISSUES.md`. The most important:
 
 1. **The dVI term is read at the wrong time step.** All legacy versions index
    `vi_fine` by the loop counter `t` instead of the processed day. The VI change
-   therefore comes from about 365 - k days earlier. The default here keeps the
+   therefore comes from about 365 - k days earlier, not from the same day as
+   the paper's differenced form requires. The default here keeps the
    legacy behaviour for reproducibility; `cfg.disagg.deltaVIIndex = 'corrected'`
    fixes it.
 2. The upper bound in the bias correction is the theta_s of one pixel, the last
