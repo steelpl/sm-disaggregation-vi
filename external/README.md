@@ -4,9 +4,9 @@
 |------|--------|--------|--------|
 | `smoothn.m` | MATLAB File Exchange #25634, "smoothn" (version revised 2014/10) | Damien Garcia | Unmodified copy supplied by the repository owner |
 
-`smoothn` is distributed on File Exchange under the BSD licence. Keep the
-author attribution, and add the licence text (`license.txt` from the File
-Exchange download) here before redistributing this repository.
+`smoothn` is distributed on File Exchange under the BSD licence
+(Copyright (c) 2015, Damien Garcia). The licence text is in
+`LICENSE_smoothn.txt`; keep it and the author attribution with the file.
 
 References: Garcia D (2010) Robust smoothing of gridded data in one and higher
 dimensions with missing values. Computational Statistics & Data Analysis

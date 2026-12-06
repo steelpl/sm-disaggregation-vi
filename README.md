@@ -179,4 +179,4 @@ REMEDHUS input preparation (`a1`, `a2`), and evaluation and figures (`b1`-`b5`).
 
 ## License
 
-MIT License. See [LICENSE](LICENSE). `external/smoothn.m` keeps its original BSD licence (see `external/README.md`).
+MIT License. See [LICENSE](LICENSE). `external/smoothn.m` keeps its original BSD licence (`external/LICENSE_smoothn.txt`).
