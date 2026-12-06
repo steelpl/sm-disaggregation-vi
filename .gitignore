@@ -1,0 +1,14 @@
+# Data and outputs (not versioned)
+*.mat
+*.tif
+*.tiff
+*.nc
+*.hdf
+*.h5
+*.avi
+*.asv
+*.mex*
+slprj/
+codegen/
+.DS_Store
+Thumbs.db

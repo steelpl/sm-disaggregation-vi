@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.m text eol=lf
+# Legacy snapshot is kept byte-for-byte (Windows CRLF line endings)
+legacy/** -text
