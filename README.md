@@ -176,3 +176,7 @@ docs/              CODE_MAP.md, KNOWN_ISSUES.md
 
 Not ported (use the legacy scripts): ISMN reading (`a3_Read_ISMN.m`),
 REMEDHUS input preparation (`a1`, `a2`), and evaluation and figures (`b1`-`b5`).
+
+## License
+
+MIT License. See [LICENSE](LICENSE). `external/smoothn.m` keeps its original BSD licence (see `external/README.md`).
