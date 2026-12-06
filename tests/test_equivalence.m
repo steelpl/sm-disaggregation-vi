@@ -7,7 +7,8 @@ end
 
 function setupOnce(tc)
 root = fileparts(fileparts(mfilename('fullpath')));
-addpath(fullfile(root, 'src'), fullfile(root, 'tests'), fullfile(root, 'tests', 'legacy_ref'));
+addpath(fullfile(root, 'src'), fullfile(root, 'tests'), fullfile(root, 'tests', 'legacy_ref'), ...
+    fullfile(root, 'external'));
 tc.TestData.ws = warning;
 end
 
@@ -116,7 +117,7 @@ end
 function test_vi_to_daily(tc)
 % Both implementations call smoothn identically; what differs is the guided
 % filter loop, cropping and the vectorised interpolation. If the real smoothn
-% (File Exchange #25634) is not installed, a stub is used so that these
+% (external/smoothn.m) is not on the path, a stub is used so that these
 % changes are still tested.
 if exist('smoothn', 'file') ~= 2
     stub = fullfile(fileparts(mfilename('fullpath')), 'stub');

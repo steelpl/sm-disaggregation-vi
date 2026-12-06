@@ -29,9 +29,9 @@ legacy evaluation and plotting scripts (`b1`-`b5`) can read them unchanged.
 
 Requirements: MATLAB R2020a or later with the Statistics and Machine Learning,
 Image Processing, Global Optimization and Mapping toolboxes. Parallel Computing
-Toolbox is optional. The VI step also needs
+Toolbox is optional. The VI step uses
 [`smoothn.m`](https://www.mathworks.com/matlabcentral/fileexchange/25634) (Garcia, 2010),
-which is not included.
+included unmodified in `external/` (see `external/README.md`).
 
 ## What was optimised
 
@@ -77,14 +77,15 @@ the legacy code (`tests/legacy_ref/`), on synthetic data (MATLAB R2025b,
 | GA cost (R^2), 50 random parameter sets | equal to 1e-10 (relative) |
 | CI half-width vs `ttest` | within single-precision rounding |
 | QA mask, observation-time filling, theta_s cropping | identical |
-| VI smoothing/interpolation (stub `smoothn`) | equal to 1e-6, same NaN pattern |
+| VI smoothing/interpolation (real `smoothn`, 5x5 and 25x25 cells) | identical (max diff 0), same NaN pattern |
 | Disaggregation 5x5, k = 2 / 30 / 200 | max abs diff 1e-6 to 7e-6 m3/m3, no NaN mismatch |
 | Disaggregation 25x25, k = 60 | max abs diff 3.8e-5 m3/m3, no pixel > 1e-4, no NaN mismatch |
 
 The remaining differences come from single-precision summation order. GA is
 stochastic, so the tests check the cost function and the constraints rather
-than identical optima. `smoothn` itself was not tested because it is not
-installed on the test machine; both versions call it the same way.
+than identical optima. In the VI step `smoothn` dominates the run time, so the
+per-station computation is no faster; that step gains from reading each
+GeoTIFF once instead of once per station.
 
 ## Known issues in the legacy method
 
@@ -102,6 +103,7 @@ See `docs/KNOWN_ISSUES.md`. The most important:
 
 ```
 legacy/            original code, unchanged (see docs/CODE_MAP.md)
+external/          smoothn.m (Garcia), unmodified
 src/+smd/          package: config, kernels, pipeline steps
 scripts/           run_usa_pipeline.m, run_remedhus_pipeline.m
 tests/             test_equivalence.m, run_tests.m, bench_speed.m, legacy_ref/

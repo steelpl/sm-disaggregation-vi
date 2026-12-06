@@ -2,3 +2,5 @@
 *.m text eol=lf
 # Legacy snapshot is kept byte-for-byte (Windows CRLF line endings)
 legacy/** -text
+# Third-party file kept byte-for-byte
+external/smoothn.m -text
