@@ -18,7 +18,7 @@ The repository holds:
 * `tests/`: equivalence tests against verbatim copies of the legacy kernels,
   and a benchmark.
 
-Private repository. Data files (`*.mat`, `*.tif`) are not versioned.
+Data files (`*.mat`, `*.tif`) are not versioned.
 
 ## Reference publication
 
