@@ -1,5 +1,7 @@
 # sm-disaggregation-vi
 
+[![Open in MATLAB Online](https://www.mathworks.com/images/responsive/global/open-in-matlab-online.svg)](https://matlab.mathworks.com/open/github/v1?repo=steelpl/sm-disaggregation-vi&file=example_disaggregation.m)
+
 MATLAB code for disaggregating coarse (0.25 deg) satellite soil moisture with
 high-resolution MODIS NDVI alone, without land surface temperature. This is the
 code behind:
@@ -79,8 +81,24 @@ Points where the code goes beyond, or differs from, the paper:
 
 ## Quick start
 
+### In the browser (MATLAB Online)
+
+1. Click **Open in MATLAB Online** above and sign in with a MathWorks account
+   (a free account is enough).
+2. Accept the prompt to clone the repository.
+3. Run `example_disaggregation.m`. It fits the parameters on a synthetic
+   0.25-deg cell, disaggregates it to 0.05 deg (25 pixels, 730 days) and draws
+   a figure, in about 5 s. No toolbox or external data is needed.
+
+MATLAB Online basic (free) allows 20 h per month, 15 min of continuous
+computation and a 15 min idle timeout, which is ample for the example.
+
+### On a local MATLAB
+
 ```matlab
 cd sm-disaggregation-vi
+example_disaggregation                 % synthetic example, base MATLAB
+
 setup_paths
 cd <folder with the legacy inputs>      % SM_COA_daily.mat, OBSTIME_COA_daily.mat, ...
 run_usa_pipeline                       % or run_remedhus_pipeline
@@ -90,11 +108,50 @@ Edit the settings block at the top of the driver scripts. All defaults are in
 `smd.config`. Outputs keep the legacy folder, file and variable names, so the
 legacy evaluation and plotting scripts (`b1`-`b5`) can read them unchanged.
 
-Requirements: MATLAB R2020a or later with the Statistics and Machine Learning,
-Image Processing, Global Optimization and Mapping toolboxes. Parallel Computing
-Toolbox is optional. The VI step uses
-[`smoothn.m`](https://www.mathworks.com/matlabcentral/fileexchange/25634) (Garcia, 2010),
-included unmodified in `external/` (see `external/README.md`).
+### Requirements
+
+| Part | Needs |
+|------|-------|
+| `example_disaggregation.m`, parameter fitting, disaggregation | Base MATLAB (R2020a or later). With the Global Optimization Toolbox the parameters are fitted by GA as in the study; without it `smd.fit_params_profile` is used (see below). |
+| VI preparation (`smd.vi_to_daily`, `smd.prepare_vi_station`) | Image Processing Toolbox (`imguidedfilter`); Mapping Toolbox for `readgeoraster` (falls back to `imread`); `smoothn.m` (Garcia, 2010), included unmodified in `external/` |
+| theta_s resampling, grid filtering (`smd.crop_theta_s`, `smd.filter_grid`) | Image Processing Toolbox (`imresize`, `imfilter`, `fspecial`, `imguidedfilter`) |
+| Parallel runs | Parallel Computing Toolbox, optional |
+| `tests/` | Statistics and Machine Learning, Image Processing and Global Optimization toolboxes (the verbatim legacy reference code uses them) |
+
+`matlab.codetools.requiredFilesAndProducts` still lists the Optimization and
+Global Optimization toolboxes for the example, because `fit_params_ga` contains
+the GA branch (`optimoptions`, `ga`). That branch runs only when the toolbox is
+installed and licensed.
+
+## Running without toolboxes: changes and checks
+
+| Change | Replaces | Check (MATLAB R2025b) |
+|--------|----------|-----------------------|
+| `smd.t_quantile` (beta-distribution relation, `betaincinv`) | `tinv` (Statistics) in `smd.ci_halfwidth` | 700 cases, df 0.5 to 500: max abs diff 6.7e-14; `ci_halfwidth` vs `ttest` on 500 single-precision samples: max rel diff 1.8e-6 |
+| `smd.box_ls` (box-constrained 2-parameter least squares, exact) | inner fit of L and I | 300 random cases (274 constrained) vs `lsqlin`: SSR difference at most 2.8e-14 |
+| `smd.fit_params_profile`: all integer k, `fminbnd` on alpha, `box_ls` for L and I; chosen by `fit_params_ga(..., 'Solver', 'auto')` when GA is unavailable | `ga` (Global Optimization) | see below |
+| `example_disaggregation.m`, `smd.synthetic_cell` | (new) | runs in 5 to 6 s with the GA path (fit 3.6 s, two disaggregation runs 0.45 s) |
+
+With the toolbox present nothing changes: the default (`'auto'`) path is the GA,
+and its disaggregation of the example cell matches the verbatim legacy code to
+6.7e-6 m3/m3 with an identical NaN pattern. The test suite still passes 14/14.
+
+**GA vs base-MATLAB search** on ten synthetic cells (`simple` preset, GA seeded).
+The synthetic VI was built from an exponentially smoothed SM with decay 0.97 and
+slope 1/3, so alpha near 0.97 and L near 0.33 are the expected answers:
+
+| | GA | profile search |
+|---|---|---|
+| R^2 reached | 0.895 to 0.976 | 0.974 to 0.992 (higher in all ten) |
+| alpha | 0.973 to 0.980 | 0.969 to 0.977 |
+| k (days) | 212 to 362 | 72 to 171 (R^2 is flat in k) |
+| L | 0.20 to 0.29 | 0.33 to 0.35 |
+| Time per cell | 0.9 to 2.8 s | 1.0 to 1.7 s |
+
+Fine SM from the two parameter sets: RMS difference 0.015 to 0.021 m3/m3,
+R = 0.91 to 0.95. The GA with default settings stopped short of the maximum in
+every case and underestimated the slope. See `docs/KNOWN_ISSUES.md` (issue 9) for what this
+may mean for the original parameters.
 
 ## What was optimised
 
@@ -166,6 +223,7 @@ See `docs/KNOWN_ISSUES.md`. The most important:
 ## Layout
 
 ```
+example_disaggregation.m   synthetic example (MATLAB Online button)
 legacy/            original code, unchanged (see docs/CODE_MAP.md)
 external/          smoothn.m (Garcia), unmodified
 src/+smd/          package: config, kernels, pipeline steps

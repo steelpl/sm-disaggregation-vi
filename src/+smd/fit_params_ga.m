@@ -11,8 +11,11 @@ function par = fit_params_ga(vi, sm, preset, opts)
 %                  drivers) is far more efficient than inside GA.
 %     Display      GA display level (default 'off')
 %     Seed         RNG seed for reproducible runs (default [] = do not reset)
+%     Solver       'auto' (default): GA when the Global Optimization Toolbox is
+%                  installed and licensed, otherwise smd.fit_params_profile;
+%                  'ga' or 'profile' to force one of them
 %
-%   Output struct: alpha, k, L, I, R2, message ('' on success).
+%   Output struct: alpha, k, L, I, R2, message ('' on success), solver.
 
 arguments
     vi double {mustBeVector}
@@ -21,6 +24,21 @@ arguments
     opts.UseParallel (1,1) logical = false
     opts.Display (1,:) char = 'off'
     opts.Seed double = []
+    opts.Solver (1,:) char {mustBeMember(opts.Solver, {'auto', 'ga', 'profile'})} = 'auto'
+end
+
+solver = opts.Solver;
+if strcmp(solver, 'auto')
+    if exist('ga', 'file') == 2 && license('test', 'GADS_Toolbox')
+        solver = 'ga';
+    else
+        solver = 'profile';
+    end
+end
+if strcmp(solver, 'profile')
+    par = smd.fit_params_profile(vi, sm, preset);
+    par.solver = 'profile';
+    return
 end
 
 vi = vi(:);
@@ -49,4 +67,5 @@ catch ME
     % behaviour but record the reason.
     par.message = ME.message;
 end
+par.solver = 'ga';
 end

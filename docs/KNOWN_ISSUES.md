@@ -14,6 +14,7 @@ By default the optimised code keeps the legacy behaviour so that the
 | 6 | Non-integer median window (CONST run) | Possible crash | fixed (rounded) | none |
 | 7 | GA runs not reproducible | Reproducibility | unseeded unless set | `cfg.fit.seed` |
 | 8 | Refit selection criterion | Workflow | changed, see below | none |
+| 9 | GA stops short of the R^2 maximum | Parameters, then fine SM | GA (as in the study) | `'Solver', 'profile'` in `smd.fit_params_ga` |
 
 ## 1. dVI is taken at the loop counter, not at the processed day
 
@@ -86,6 +87,20 @@ exist. Set `cfg.fit.seed` for new runs (each cell gets seed + offset).
 (`maxFit`), since columns 19, 20 and 22 hold alpha, k and L. The port reads
 `maxFit` directly from `NDVI_PARA`, so the validation step is not needed first.
 Check this assumption against `b1_reading_results.m` if the refit matters.
+
+## 9. GA does not reliably reach the R^2 maximum
+
+On ten synthetic cells with a known relation (decay 0.97, slope 1/3), the GA
+with the legacy settings (`simple` preset, default population and stopping
+rules) ended at R^2 0.895 to 0.976. The deterministic profile search
+(`smd.fit_params_profile`) reached 0.974 to 0.992 in every case. The GA slopes
+(0.20 to 0.29) were also further from the true value than the profile slopes
+(0.33 to 0.35). The fine SM from the two parameter sets differed by
+0.015 to 0.021 m3/m3 RMS. The update equation multiplies the VI change by
+roughly the sum of the weights, so the output is sensitive to the parameters.
+
+This has not been checked on the real data. If the original `NDVI_PARA` files
+exist, compare their `maxFit` with a profile fit of the same cells.
 
 ## Behaviour worth knowing (not bugs)
 
