@@ -2,6 +2,15 @@
 
 [![Open in MATLAB Online](https://www.mathworks.com/images/responsive/global/open-in-matlab-online.svg)](https://matlab.mathworks.com/open/github/v1?repo=steelpl/sm-disaggregation-vi&file=example_disaggregation.m)
 
+<p align="center">
+  <img src="docs/figures/banner.png" alt="Coarse 0.25-deg soil moisture plus fine-scale NDVI gives soil moisture at 0.01 deg" width="900">
+</p>
+
+*Coarse soil moisture (left) is distributed within each 0.25-deg cell (white
+lines) using fine-scale NDVI (middle). Each cell keeps its coarse mean, while
+the fine pattern follows vegetation (right). Synthetic data for 3 x 3 cells on
+one day; drawn by `docs/make_banner.m` with the package code.*
+
 MATLAB code for disaggregating coarse (0.25 deg) satellite soil moisture with
 high-resolution MODIS NDVI alone, without land surface temperature. This is the
 code behind:
@@ -229,7 +238,7 @@ external/          smoothn.m (Garcia), unmodified
 src/+smd/          package: config, kernels, pipeline steps
 scripts/           run_usa_pipeline.m, run_remedhus_pipeline.m
 tests/             test_equivalence.m, run_tests.m, bench_speed.m, legacy_ref/
-docs/              CODE_MAP.md, KNOWN_ISSUES.md
+docs/              CODE_MAP.md, KNOWN_ISSUES.md, make_banner.m, figures/
 ```
 
 Not ported (use the legacy scripts): ISMN reading (`a3_Read_ISMN.m`),
