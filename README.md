@@ -33,6 +33,8 @@ Data files (`*.mat`, `*.tif`) are not versioned.
 
 [**1 km SMAP and HLS pilot**](pilot/README.md) compares the disaggregation with its 36 km parent at 53 ISMN stations in Texas and Spain.
 
+[**108 km to 36 km spatial recovery test**](pilot_108to36/README.md) compares the original inversion with spatially fitted HLS predictors, using withheld SMAP maps in Texas and Spain.
+
 ## Reference publication
 
 Please cite the paper above when using this code.
