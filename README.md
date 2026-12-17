@@ -39,6 +39,8 @@ Data files (`*.mat`, `*.tif`) are not versioned.
 
 [**Fine-scale recovery and rainfall memory**](fine_recovery/README.md) tests whether finer soil, terrain, land cover and rainfall inputs recover observed contrasts inside 9 km areas.
 
+[**Texas CHELSA experiment**](texas_chelsa/README.md) tests daily rainfall patterns against MRMS and the effect of rainfall resolution on 1 km soil moisture against TxSON observations.
+
 ## Reference publication
 
 Please cite the paper above when using this code.

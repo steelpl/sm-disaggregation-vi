@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.np[yz]
+*.gz
+*.partial
+*.tif
+*_private*
+maps/
+chelsa/
+mrms/
+chelsa_inventory.csv
