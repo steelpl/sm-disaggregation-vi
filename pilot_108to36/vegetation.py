@@ -24,20 +24,32 @@ TILES = {
 SIDE = N*3
 
 
-def layout(base, name, records):
+def utm_code(ds, zone):
+    # HLS also encodes southern latitudes as negative northings with a zero
+    # false northing. Some WGS84 WKT variants have no explicit EPSG code.
+    params = ds.crs.to_dict()
+    assert params['proj']=='utm' and int(params['zone'])==zone
+    assert params.get('datum',params.get('ellps'))=='WGS84' and params['units']=='m'
+    return (32700 if params.get('south',False) else 32600)+zone
+
+
+def layout(base, name, records, *, cells=BLOCKS, tile_lists=TILES, resolve=locate):
     """Resolve tile overlaps once, independent of dates and observed moisture."""
-    x0, y0 = corner(*BLOCKS[name])
-    tiles = TILES[name]
+    x0, y0 = corner(*cells[name])
+    tiles = tile_lists[name]
     zone = int(tiles[0][1:3])
-    project = Transformer.from_crs(6933, 32600+zone, always_xy=True)
-    reverse = Transformer.from_crs(32600+zone, 6933, always_xy=True)
+    first = next(s for s in records if s['tile']==tiles[0])
+    with rasterio.open(resolve(base, first, 'NDVI')) as ds:
+        crs = utm_code(ds, zone)
+    project = Transformer.from_crs(6933, crs, always_xy=True)
+    reverse = Transformer.from_crs(crs, 6933, always_xy=True)
     ii, jj = np.indices((SIDE, SIDE))
     u, v = project.transform(x0+(jj+.5)*RES, y0-(ii+.5)*RES)
     transforms, margins = {}, []
     for tile in tiles:
         row = next(s for s in records if s['tile'] == tile)
-        with rasterio.open(locate(base, row, 'NDVI')) as ds:
-            assert ds.res == (30., 30.) and int(ds.crs.to_dict()['zone']) == zone
+        with rasterio.open(resolve(base, row, 'NDVI')) as ds:
+            assert ds.res == (30., 30.) and utm_code(ds, zone)==crs
             assert ds.width == ds.height == 3660
             l, b, r, t = ds.bounds
             margins.append(np.minimum.reduce((u-l, r-u, v-b, t-v)))
@@ -72,11 +84,11 @@ def layout(base, name, records):
         yield tile, own, (window, affine, here, ids, totals)
 
 
-def sample(base, row, route):
+def sample(base, row, route, *, resolve=locate):
     window, affine, here, ids, totals = route
     with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR'):
-        with (rasterio.open(locate(base, row, 'NDVI')) as d,
-              rasterio.open(locate(base, row, 'Fmask')) as q):
+        with (rasterio.open(resolve(base, row, 'NDVI')) as d,
+              rasterio.open(resolve(base, row, 'Fmask')) as q):
             assert d.transform == q.transform == affine and d.crs == q.crs
             assert d.scales[0] == .0001 and d.offsets[0] == 0 and q.nodata == 255
             nd = d.read(1, window=window)[here]

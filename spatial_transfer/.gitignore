@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.npz
+*.npy
+*.part
+*.log
+*.nc
+*.gz
+*.hdf
+*private*
+optical/
+maps_1km/

@@ -35,6 +35,8 @@ Data files (`*.mat`, `*.tif`) are not versioned.
 
 [**108 km to 36 km spatial recovery test**](pilot_108to36/README.md) compares the original inversion with spatially fitted HLS predictors, using withheld SMAP maps in Texas and Spain.
 
+[**Regional transfer and 1 km station retest**](spatial_transfer/README.md) evaluates land properties, antecedent rain and HLS NDVI on 2,949 regional blocks, five additional HLS sites and 53 ISMN stations.
+
 ## Reference publication
 
 Please cite the paper above when using this code.
