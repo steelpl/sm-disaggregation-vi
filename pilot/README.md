@@ -4,6 +4,8 @@
 
 ![Paired validation of temporal and spatial errors](results/validation.png)
 
+[**Why did the 1 km estimates lose skill?**](DIAGNOSIS.md) Controlled replays and direct tests of spatial transfer isolate the main error mechanism.
+
 ## Paired ISMN validation
 
 The baseline assigns the PGMN gap-filled SMAP L3 morning value to each station in its parent cell. Both estimates use exactly the same station dates. Values below are medians of station statistics. All errors are in m³/m³.
