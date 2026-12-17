@@ -37,6 +37,8 @@ Data files (`*.mat`, `*.tif`) are not versioned.
 
 [**Regional transfer and 1 km station retest**](spatial_transfer/README.md) evaluates land properties, antecedent rain and HLS NDVI on 2,949 regional blocks, five additional HLS sites and 53 ISMN stations.
 
+[**Fine-scale recovery and rainfall memory**](fine_recovery/README.md) tests whether finer soil, terrain, land cover and rainfall inputs recover observed contrasts inside 9 km areas.
+
 ## Reference publication
 
 Please cite the paper above when using this code.
