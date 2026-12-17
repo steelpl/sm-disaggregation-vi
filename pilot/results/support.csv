@@ -1,0 +1,4 @@
+network,parent,stations,distinct_1km,first_match,last_match,max_age_at_matches,pixels_with_age_gt_60d,full_window_gain
+TxSON,r101c218,36,32,2022-01-01,2022-11-07,34,0,44.9481927
+REMEDHUS,r069c468,13,13,2024-01-01,2024-12-31,55,0,50.8969633
+REMEDHUS,r070c468,4,4,2024-01-01,2024-12-31,55,1,60.4047723

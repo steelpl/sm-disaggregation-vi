@@ -31,6 +31,8 @@ The repository holds:
 
 Data files (`*.mat`, `*.tif`) are not versioned.
 
+[**1 km SMAP and HLS pilot**](pilot/README.md) compares the disaggregation with its 36 km parent at 53 ISMN stations in Texas and Spain.
+
 ## Reference publication
 
 Please cite the paper above when using this code.
