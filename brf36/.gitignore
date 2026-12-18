@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*_private*
+*.npz
+*.gz
+*.mat
+*.stm
+*.h5
+*.tif
+hours/

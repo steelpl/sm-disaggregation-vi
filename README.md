@@ -43,6 +43,10 @@ Data files (`*.mat`, `*.tif`) are not versioned.
 
 [**Texas drydown pilot**](texas_drydown/README.md) tests whether local recession rates recur, can be predicted at withheld sites, and survive PGMN gap filling.
 
+[**36 km drydown correction**](brf36/README.md) tests the bivariate recursive filter with PGMN fills across six held-out ISMN networks.
+
+[**1 km WBM and vegetation experiment**](wbm_vi/README.md) estimates local rates and offsets from HLS, enforces the daily parent mean and tests whether feedback improves spatial prediction.
+
 ## Reference publication
 
 Please cite the paper above when using this code.

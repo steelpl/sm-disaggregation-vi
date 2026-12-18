@@ -1,0 +1,17 @@
+site,scope,days,pixels,pixel_days,tiles,units
+Texas,parent,311,32,8420,10,311
+Texas,local,311,26,7289,4,1232
+Texas,parent_change,310,32,8301,10,310
+Texas,local_change,310,26,7191,4,1224
+Spain_N,parent,366,13,4563,9,366
+Spain_N,local,365,8,2828,4,1414
+Spain_N,parent_change,365,13,4474,9,365
+Spain_N,local_change,362,8,2734,4,1367
+Spain_S,parent,363,4,1440,3,363
+Spain_S,local,358,2,716,1,358
+Spain_S,parent_change,358,4,1412,3,358
+Spain_S,local_change,350,2,700,1,350
+Texas_repeat,parent,311,32,8420,10,311
+Texas_repeat,local,311,26,7289,4,1232
+Texas_repeat,parent_change,310,32,8301,10,310
+Texas_repeat,local_change,310,26,7191,4,1224
