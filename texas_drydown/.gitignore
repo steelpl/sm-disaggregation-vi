@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.np[yz]
+*.gz
+*.partial
+*.tif
+*_private*
+mrms/

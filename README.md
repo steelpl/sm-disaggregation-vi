@@ -41,6 +41,8 @@ Data files (`*.mat`, `*.tif`) are not versioned.
 
 [**Texas CHELSA experiment**](texas_chelsa/README.md) tests daily rainfall patterns against MRMS and the effect of rainfall resolution on 1 km soil moisture against TxSON observations.
 
+[**Texas drydown pilot**](texas_drydown/README.md) tests whether local recession rates recur, can be predicted at withheld sites, and survive PGMN gap filling.
+
 ## Reference publication
 
 Please cite the paper above when using this code.
