@@ -51,6 +51,8 @@ Data files (`*.mat`, `*.tif`) are not versioned.
 
 [**Independent 1 km evaluation**](independent_recovery/README.md) tests Sentinel-1 corrections, local drying rates and the transfer of persistent moisture offsets to three additional ISMN networks.
 
+[**Estimating persistent 1 km offsets**](local_bias/README.md) evaluates three years of HLS vegetation data, SoilGrids and terrain with whole ISMN networks withheld. It also tests paired stations sharing a pixel.
+
 ## Reference publication
 
 Please cite the paper above when using this code.

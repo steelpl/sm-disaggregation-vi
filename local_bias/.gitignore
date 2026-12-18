@@ -1,0 +1,14 @@
+*private*
+*.npy
+*.npz
+*.mat
+*.h5
+*.tif*
+*.vrt
+*.json
+*.stm
+*.log
+*.part
+*.tmp
+__pycache__/
+*.pyc

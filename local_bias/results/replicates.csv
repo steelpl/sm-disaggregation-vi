@@ -1,0 +1,3 @@
+network,period,parents,pixels,pairs,pair_days,separation_rms,stable_share,reference_rmse,same_rmse,other_rmse,same_skill,other_skill
+SOILSCAPE,first_month,2,5,5,385,0.022700861088,0.69317897273,0.029918409143,0.028485441115,0.035620306346,0.093497712452,-0.4174844602
+SOILSCAPE,previous_summer,1,1,1,82,0.024332065408,0.51532635015,0.027592912064,0.0330018527,0.032839005862,-0.43047927251,-0.41639677309
