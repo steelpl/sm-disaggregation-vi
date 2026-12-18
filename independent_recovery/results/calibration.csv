@@ -1,0 +1,2 @@
+donor,year,passes,intervals,tile_intervals,pixel_intervals,slope,omit_one_min,omit_one_max
+TxSON,2022,13,12,48,279,0.0471514426038,0.0132426270603,0.0823389243168

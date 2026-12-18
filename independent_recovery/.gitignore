@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.npz
+*.npy
+*.h5
+*.mat
+*.stm
+*.tif*
+*.bin
+*.json
+*private*
+*.log
+*.tmp

@@ -49,6 +49,8 @@ Data files (`*.mat`, `*.tif`) are not versioned.
 
 [**Updating local moisture offsets and drying rates**](wbm_update/README.md) compares fixed, one-time and repeated coefficient updates with parent observations or earlier measurements outside each test area.
 
+[**Independent 1 km evaluation**](independent_recovery/README.md) tests Sentinel-1 corrections, local drying rates and the transfer of persistent moisture offsets to three additional ISMN networks.
+
 ## Reference publication
 
 Please cite the paper above when using this code.
