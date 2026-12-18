@@ -1,0 +1,13 @@
+site,scope,stations,pairs,days,pixels,areas,units,pixel_days
+Texas,parent,36,9599,311,32,10,311,8420
+Texas,local,36,9599,311,26,4,1232,7289
+Texas,parent_change,36,9599,310,32,10,310,8301
+Texas,local_change,36,9599,310,26,4,1224,7191
+Spain_N,parent,13,4563,366,13,9,366,4563
+Spain_N,local,13,4563,365,8,4,1414,2828
+Spain_N,parent_change,13,4563,365,13,9,365,4474
+Spain_N,local_change,13,4563,362,8,4,1367,2734
+Spain_S,parent,4,1442,363,4,3,363,1440
+Spain_S,local,4,1442,358,2,1,358,716
+Spain_S,parent_change,4,1442,358,4,3,358,1412
+Spain_S,local_change,4,1442,350,2,1,350,700

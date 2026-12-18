@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.npz
+*.mat
+*.tif
+*.stm
+*.h5
+*.json
+*.gz
+*_private*
+*.log

@@ -47,6 +47,8 @@ Data files (`*.mat`, `*.tif`) are not versioned.
 
 [**1 km WBM and vegetation experiment**](wbm_vi/README.md) estimates local rates and offsets from HLS, enforces the daily parent mean and tests whether feedback improves spatial prediction.
 
+[**Updating local moisture offsets and drying rates**](wbm_update/README.md) compares fixed, one-time and repeated coefficient updates with parent observations or earlier measurements outside each test area.
+
 ## Reference publication
 
 Please cite the paper above when using this code.
