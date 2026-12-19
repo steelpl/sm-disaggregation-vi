@@ -1,0 +1,12 @@
+site,role,min_supported_children_per_train_month,valid_9km_months_training,valid_9km_months_May_Sep,total_9km_months_May_Sep,native_days,exact_time,max_lag_hours,invalid_history,invalid_L4,invalid_PGMN,usable
+REMEDHUS 1,repeat,3,480,78,80,63,35,1.5,1,0,0,122
+REMEDHUS 2,repeat,2,475,80,80,61,33,1.5,0,0,0,122
+SNOTEL 1,external,0,317,80,80,57,44,1.5,0,0,0,122
+SNOTEL 2,external,0,282,71,80,59,48,1.5,0,0,0,122
+SNOTEL 3,external,0,263,66,80,52,40,1.5,2,0,0,122
+SNOTEL 4,external,0,286,62,80,56,43,1.5,0,0,0,122
+SNOTEL 5,external,0,309,72,80,52,39,1.5,1,0,0,122
+SNOTEL 6,external,0,382,79,80,58,43,1.5,0,0,0,122
+SOILSCAPE 1,external,0,506,80,80,56,56,0,0,0,0,122
+SOILSCAPE 2,external,6,416,78,80,35,35,0,0,0,0,122
+XMS-CAT 1,external,0,415,64,80,67,13,1.5,0,0,1,121

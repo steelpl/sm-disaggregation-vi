@@ -53,6 +53,8 @@ Data files (`*.mat`, `*.tif`) are not versioned.
 
 [**Estimating persistent 1 km offsets**](local_bias/README.md) evaluates three years of HLS vegetation data, SoilGrids and terrain with whole ISMN networks withheld. It also tests paired stations sharing a pixel.
 
+[**SMAP L4 recovery from 36 km to 9 km**](l4_recovery/README.md) compares the original VI inversion, a common water balance model, joint bias correction and separate roles for soil and vegetation. It evaluates full L4 fields and matching ISMN observations.
+
 ## Reference publication
 
 Please cite the paper above when using this code.
