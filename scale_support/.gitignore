@@ -1,0 +1,7 @@
+__pycache__/
+*.npz
+*.stm
+*_private.*
+raw/
+parents/
+means/

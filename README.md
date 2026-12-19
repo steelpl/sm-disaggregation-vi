@@ -67,6 +67,8 @@ Data files (`*.mat`, `*.tif`) are not versioned.
 
 [**Drainage position and persistent 1 km wetness order**](physical_order/README.md) tests lower HAND and soil retention at new ISMN sites. Fifty of 60 local pairs retained their observed order across summers. Lower HAND correctly identified the wetter pixel in 26.
 
+[**Reproducibility of ISMN wetness order at 1, 3 and 9 km**](scale_support/README.md) splits monitoring locations in each cell into disjoint groups. At 1 km, agreement across summers averaged 82.3% with the same locations and 33.9% with different locations.
+
 ## Reference publication
 
 Please cite the paper above when using this code.

@@ -1,0 +1,4 @@
+km,candidates,pairs,windows,networks,parents,pixels,min_locations,max_locations,two_at_smaller,both_four,first_target,last_target,joint_dates,min_dates,max_dates,partitions,mean_tie_rate,same_early,same_late
+1,51,15,48,4,6,16,2,10,12,1,2016,2025,1357,30,122,31902,5.249013186e-07,0.428170404,0.3823391702
+3,57,35,161,5,8,22,2,10,27,1,2016,2025,3628,31,121,32302,2.24957708e-07,0.6728893568,0.6475784652
+9,71,54,202,9,16,46,2,11,44,3,2016,2025,4509,30,122,547456,5.751501362e-06,0.4831014166,0.4921856957
