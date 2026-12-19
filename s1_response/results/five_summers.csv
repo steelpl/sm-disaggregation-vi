@@ -1,0 +1,8 @@
+scope,method,pairs,parents,five_hits,three_response_hits,three_vv_hits,soil_hits
+within9,response,23,20,13,14,11,10
+within9,retained,23,20,14,14,11,10
+within9,step,23,20,12,14,11,10
+within9,isolated,11,8,7,5,4,5
+within9,dry_rate,11,9,4,6,5,3
+all_pairs,response,123,46,67,65,59,61
+all_pairs,retained,123,46,72,65,59,61

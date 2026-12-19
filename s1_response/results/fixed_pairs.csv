@@ -1,0 +1,7 @@
+scope,year,parents,pairs,soil_hits,vv_hits,lift_hits,loss_signed_hits,retained_hits,response_hits
+within9,2022,11,13,5,4,9,5,9,9
+within9,2023,11,13,3,6,3,7,3,3
+within9,2024,11,13,5,5,6,5,6,7
+all_pairs,2022,30,88,41,39,53,40,49,50
+all_pairs,2023,30,88,41,38,42,38,42,42
+all_pairs,2024,30,88,43,39,47,46,52,49

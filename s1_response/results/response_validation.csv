@@ -1,0 +1,9 @@
+period,method,parents,pairs,response_agreement,field_agrees_with_season,radar_agrees_with_season
+overpass,lift,15,17,9,8,8
+overpass,loss_signed,15,17,13,8,8
+overpass,response,15,17,7,10,10
+overpass,retained,15,17,9,10,10
+target_am,lift,19,22,14,15,11
+target_am,loss_signed,19,22,17,9,10
+target_am,response,19,22,9,15,14
+target_am,retained,19,22,10,14,14

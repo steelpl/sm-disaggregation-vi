@@ -61,6 +61,8 @@ Data files (`*.mat`, `*.tif`) are not versioned.
 
 [**Long-term Sentinel-1 and 1 km wetness order**](s1_order/README.md) compares the ordering of nearby ISMN pixels from prior summers of VV backscatter and a single SoilGrids retention map.
 
+[**Sentinel-1 wetting and drying contrasts at 1 km**](s1_response/README.md) tests whether rainfall-conditioned VV differences identify the wetter pixel in ISMN pairs. It separates multistorm contrasts from directly observed transitions.
+
 ## Reference publication
 
 Please cite the paper above when using this code.
