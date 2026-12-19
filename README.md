@@ -59,6 +59,8 @@ Data files (`*.mat`, `*.tif`) are not versioned.
 
 [**A single soil map for 1 km wetness differences**](simple_offsets/README.md) tests fixed and proportional offsets with PGMN. The ISMN comparisons cover paired locations inside 9 km tiles, additional sites and five summers.
 
+[**Long-term Sentinel-1 and 1 km wetness order**](s1_order/README.md) compares the ordering of nearby ISMN pixels from prior summers of VV backscatter and a single SoilGrids retention map.
+
 ## Reference publication
 
 Please cite the paper above when using this code.

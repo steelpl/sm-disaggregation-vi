@@ -1,0 +1,13 @@
+group,year,reference,scope,pairs,synchronous_hits,usual_hits,order_changes,min_passes,median_passes,jointly_stable,stable_s1_hits,stable_soil_hits,consistent_pairs,consistent_hits
+combined,2022,matched,within9,17,8,8,0,27,32,11,5,6,16,8
+combined,2022,matched,all_pairs,122,57,57,0,24,32,90,42,46,111,52
+combined,2022,target,within9,23,11,11,0,27,30,,,,21,11
+combined,2022,target,all_pairs,140,68,68,0,24,32,,,,127,63
+combined,2023,matched,within9,19,9,9,0,23,30,11,6,4,16,8
+combined,2023,matched,all_pairs,127,58,58,0,23,29,96,47,48,115,54
+combined,2023,target,within9,22,10,10,0,23,30,,,,18,8
+combined,2023,target,all_pairs,138,62,62,0,23,29,,,,124,56
+combined,2024,matched,within9,23,11,11,0,28,30,16,8,5,19,10
+combined,2024,matched,all_pairs,137,66,66,0,17,30,109,50,54,123,59
+combined,2024,target,within9,32,16,16,0,28,29,,,,23,14
+combined,2024,target,all_pairs,159,77,77,0,17,30,,,,140,69
