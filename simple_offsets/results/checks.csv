@@ -1,0 +1,2 @@
+archive_rows,geotiffs,valid_grids,max_mean_error,max_float32_mean_error,pair_identity_checks,max_pair_error
+90,106,12928,4.4825254619e-15,8.7107404623e-10,176,1.1275702594e-17

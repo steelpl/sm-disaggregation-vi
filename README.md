@@ -57,6 +57,8 @@ Data files (`*.mat`, `*.tif`) are not versioned.
 
 [**Downscaling to 1 km with historical SMAP L4**](l4_downscale/README.md) tests three summers of 9 km offsets, WBM feedback and HLS drying rates against ISMN observations. It separates differences among 9 km cells from contrasts inside them.
 
+[**A single soil map for 1 km wetness differences**](simple_offsets/README.md) tests fixed and proportional offsets with PGMN. The ISMN comparisons cover paired locations inside 9 km tiles, additional sites and five summers.
+
 ## Reference publication
 
 Please cite the paper above when using this code.
