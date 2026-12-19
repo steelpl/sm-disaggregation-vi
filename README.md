@@ -65,6 +65,8 @@ Data files (`*.mat`, `*.tif`) are not versioned.
 
 [**Independent ISMN test of the Sentinel-1 drying contrast**](s1_holdout/README.md) evaluates 1 km wetness order in summer 2025 outside all 53 earlier parent cells. The drying contrast ranked 6 of 17 local pairs correctly.
 
+[**Drainage position and persistent 1 km wetness order**](physical_order/README.md) tests lower HAND and soil retention at new ISMN sites. Fifty of 60 local pairs retained their observed order across summers. Lower HAND correctly identified the wetter pixel in 26.
+
 ## Reference publication
 
 Please cite the paper above when using this code.

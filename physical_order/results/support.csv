@@ -1,0 +1,5 @@
+panel,scope,screened,no_hand,no_soil,obs_ties,scored,parents,networks,pixels,reference_days,min_days,max_days,first,last,post2017
+strict,tile9,61,0,1,0,60,14,8,67,5292,56,122,2016,2022,15
+strict,parent36,422,0,1,0,421,26,14,121,37089,51,122,2016,2025,109
+geographic,tile9,101,0,22,0,79,23,13,90,7434,56,122,2016,2025,33
+geographic,parent36,634,0,104,0,530,48,23,197,48343,38,122,2016,2025,211
