@@ -69,6 +69,8 @@ Data files (`*.mat`, `*.tif`) are not versioned.
 
 [**Reproducibility of ISMN wetness order at 1, 3 and 9 km**](scale_support/README.md) splits monitoring locations in each cell into disjoint groups. At 1 km, agreement across summers averaged 82.3% with the same locations and 33.9% with different locations.
 
+[**Spatial agreement of ISMN soil moisture anomalies at 1, 3 and 9 km**](anomaly_support/README.md) compares daily departures from each group's historical summer mean. At 1 km, spatial agreement rose from 50.0% to 58.2% across nine pairs. Excluding three pairs sharing a constant series reduced the gain to 0.5 percentage points.
+
 ## Reference publication
 
 Please cite the paper above when using this code.
