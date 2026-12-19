@@ -55,6 +55,8 @@ Data files (`*.mat`, `*.tif`) are not versioned.
 
 [**SMAP L4 recovery from 36 km to 9 km**](l4_recovery/README.md) compares the original VI inversion, a common water balance model, joint bias correction and separate roles for soil and vegetation. It evaluates full L4 fields and matching ISMN observations.
 
+[**Downscaling to 1 km with historical SMAP L4**](l4_downscale/README.md) tests three summers of 9 km offsets, WBM feedback and HLS drying rates against ISMN observations. It separates differences among 9 km cells from contrasts inside them.
+
 ## Reference publication
 
 Please cite the paper above when using this code.
