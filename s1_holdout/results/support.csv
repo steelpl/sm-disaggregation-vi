@@ -1,0 +1,5 @@
+year,scope,eligible,eligible_parents,no_md,md_no_w,common,common_pixels,parents,pair_days,min_days,max_days,median_m,median_d,grid_pixels,grid_md,grid_joint
+2025,tile9,23,16,4,2,17,31,12,1949,97,121,4.0,10.0,20736,17820,14742
+2025,parent36,217,55,22,34,161,118,40,17933,61,122,4.0,10.0,71280,63585,53460
+2024,tile9,25,16,1,3,21,33,13,2418,102,122,5.0,11.0,20736,17496,14418
+2024,parent36,227,54,33,69,125,114,42,13544,60,122,5.0,8.0,69984,61398,50382

@@ -63,6 +63,8 @@ Data files (`*.mat`, `*.tif`) are not versioned.
 
 [**Sentinel-1 wetting and drying contrasts at 1 km**](s1_response/README.md) tests whether rainfall-conditioned VV differences identify the wetter pixel in ISMN pairs. It separates multistorm contrasts from directly observed transitions.
 
+[**Independent ISMN test of the Sentinel-1 drying contrast**](s1_holdout/README.md) evaluates 1 km wetness order in summer 2025 outside all 53 earlier parent cells. The drying contrast ranked 6 of 17 local pairs correctly.
+
 ## Reference publication
 
 Please cite the paper above when using this code.

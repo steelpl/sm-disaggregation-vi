@@ -1,0 +1,11 @@
+__pycache__/
+*_private.*
+*.npz
+*.tif
+*.stm
+aorc/
+stac/
+vv/
+hours/
+truth/
+maps/
