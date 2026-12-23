@@ -79,6 +79,8 @@ Data files (`*.mat`, `*.tif`) are not versioned.
 
 [**Apparent depth from isolated storms**](event_depth/README.md) compares 801 station events with the M2 depth rule. Signed responses to rain showed moderate persistence. SoilGrids did not reliably explain apparent depth. M2 improved daily station changes but showed no clear spatial advantage over M1.
 
+[**One spatial multiplier fitted in Texas**](common_alpha/README.md) tests a fixed correction in 21 other 36 km cells. The correction reduced station-level daily change errors but did not improve the spatial distribution of moisture levels over M1.
+
 ## Reference publication
 
 Please cite the paper above when using this code.
