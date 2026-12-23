@@ -43,24 +43,43 @@ The default 95% intervals use 5,000 paired resamples of entire 36 km parents wit
 
 [audit.py](audit.py) recomputes full-field averages by indexed sums. It independently forms the primary moments from pairwise differences among matched children, dividing their sums of products by the square of the child count. Subset-sum enumeration verifies raw p-values. It reproduces six overlapping spatial errors and scores from the earlier M1 comparison.
 
-Run at the repository root with the existing research environment and sibling data directories `m2_transfer` and `texas_m1`. Only NumPy, pandas and Matplotlib are needed for these new calculations. To regenerate just the figure use [figure.py](figure.py) with the aggregate CSV.
+## Follow-up checks
+
+The original [decision rule](PROTOCOL.md) is unchanged. The follow-up uses the same sites and is exploratory. The first two comparisons were specified in Git commit `756e97b` after seeing the original M1 results. The previous-summer, sign, density, loss partition, bound and leave-network-out checks followed inspection of those comparisons. No new confirmatory p-values were computed.
+
+### Does the day matter?
+
+[detail.py](detail.py) groups 9 to 3 km contrasts by parent, block, summer and exact set of reporting station IDs. For each group, let $\bar X,\bar Y$ denote the temporal means for each child, after daily centring. Every day in a group has the same children and weight. The identity
+
+$$
+E[XY]=E[\bar X\bar Y]+E[(X-\bar X)(Y-\bar Y)]
+$$
+
+splits the cross product exactly. The first term is also the expected product if model dates are permuted within the group. Shuffling preserves model power. Replacing each $X$ with $\bar X$ removes its time-varying power. These describe the same summer with hindsight. The [timing table](results/timing.csv) reports the first term divided by the total cross product as `fixed_share`. The `timing_gain` column compares daily and fixed-pattern squared errors as a fraction of uniform error. The `stable` subset requires 60 days with an identical station set.
+
+For a usable fixed pattern, average all valid M1 fields of the previous June to September before sampling. Require 60 or more prior days. Every eligible parent-summer passed. This uses no station fit and never uses the current summer in the fixed field. Compare daily against prior MSE in `daily_vs_prior`, and compare the signs of child departures from the reporting mean, with half credit for ties. The `multi_pixel` row requires at least two different occupied 1 km pixels per reporting child and 60 eligible days. The [original sampling study](../scale_support/README.md) evaluated changing observation locations on a different sample.
+
+### Does the 9 km background matter?
+
+Use the [archived SPL4SMGP.008](../l4_recovery/METHODS.md) US surface field at 13:30 UTC, a fixed three-hour midpoint, with all 16 child cells valid. Match both summers to the existing M1 dates. Use the same 36 km PGMN-filled mean $P$, the same 9 km L4 tile $L$, and the same 3 km model detail $D=M_3-M_9$. The L4 background is $B=P+L-\overline L_{36}$.
+
+[Matched estimates](results/backgrounds.csv) compare $P$, $M_9$ and $B$ with and without $D$. Sample all maps at the same occupied 1 km pixels, applying the original `common` rules. No L4 values were missing on valid M1 days. The `rmse` columns remove each parent-day mean error, the `abs` columns retain it. A positive skill is a fractional reduction in spatial MSE from the named reference. Use the original paired whole-parent bootstrap. The omission range drops one parent at a time. Network exclusions kept the other network fixed.
+
+For the partition, group centred errors by the 9 km tile at the reporting pixels. The average squared error equals the mean squared deviation from each tile's sampled mean plus the weighted mean square of these means. Weight tiles by their reporting pixel count. The `within` and `between` columns are reductions in these two terms, both divided by the same reference total MSE. Their sum is the total fractional reduction. The sampled mean of $D$ in a tile may be nonzero even when its full-area mean is exactly zero.
+
+The [bounds check](results/bounds.csv) gives counts on the full 3 km grids, with each background repeated on its nine children. Check the [M1 limits](../texas_m1/balance.py) of 0.02 and [parent porosity](../m2_transfer/results/physics.csv), plus the physical range [0,1]. No clipping, feedback or refit. The `in_bounds` sensitivity removes the whole parent-day if either $B$ or $B+D$ leaves the M1 limits at any child and re-applies the 60-day rule. It conditions on both predictions.
+
+For related work see [Crow et al. (2022)](https://doi.org/10.1016/j.rse.2022.113300) on benchmarking with point observations and [Mittelbach and Seneviratne (2012)](https://doi.org/10.5194/hess-16-2169-2012) on persistent and changing contributions to soil moisture variability.
+
+## Reproduction
+
+From the repository root, use the research environment with NumPy, pandas and Matplotlib. The original inputs `m2_transfer` and `texas_m1` must be siblings of the output directory. The command writes private maps to the first path and public aggregates to [results](results). Use an empty output directory for a clean rerun.
 
 ```powershell
-$base = 'Z:\Data_mat\SM_Disaggregation_VI\m1_resolution'
+$root = 'Z:\Data_mat\SM_Disaggregation_VI'
 $py = 'C:\Users\WBD1\Documents\WD\sm-disaggregation-vi\.venv\Scripts\python.exe'
 $env:OPENBLAS_NUM_THREADS = '1'
-foreach ($step in 'maps','scores','inference','robustness','audit','figure') {
-    & $py -B "m1_resolution\$step.py" $base
-    if ($LASTEXITCODE -ne 0) { throw $step }
-}
+& $py -B m1_resolution "$root\m1_clean_20261223" "$root\l4_recovery"
 ```
 
-## Follow-up design after the original scale test
-
-The [original protocol](PROTOCOL.md) and its two families of tests stay fixed. The following checks were chosen after seeing the M1 results. They are exploratory. Sites overlap earlier studies. We use no fitted coefficient, station calibration, clipping or parameter feedback.
-
-**Does matching the day matter?** Retain the 9 to 3 km primary sample. Within each 9 km block and summer, group days with exactly the same reporting stations. Centre model and observation over reporting children on each day. Split each centred vector into its mean for this group and departures from that mean. Under the original weights their cross products add exactly. The mean component is the expected cross product if we permute the model dates within each group. A one-day group contributes only to this component. Repeat on sets with at least 60 identical-coverage days as a sensitivity check. Report both the association and the MSE change. This uses the same summer to describe timing, so it cannot serve as a forecast.
-
-**Does changing the 9 km background help?** Use the fixed US 13:30 UTC SPL4SMGP.008 archive, June to September 2023 and 2024, and the grid convention in [L4 recovery](../l4_recovery/METHODS.md). Require 16 valid children. Restrict all maps to the same remaining days and station pixels. Apply the original common-sample rules again. Report lost coverage. For the uniform parent, M1 at 9 km and daily L4 recentered on the parent, compare each background with and without the same M1 increment (3 km minus enclosing 9 km). The M1 pair recovers the published 9 and 3 km fields. Check conservation over all 144 children, physical range, invariance of within-tile contrasts, and agreement with overlapping L4 extractions.
-
-The primary practical comparison is the combined map versus the recentered L4 background alone. Also compare both against the uniform parent and the combination against M1 at 3 km. Score spatial MSE over reporting 1 km pixels after removing the parent-day mean on that support. Show uncentred RMSE separately. Keep equal parent and summer weights and paired 95% intervals from the same 5,000 parent draws. Report both summers, a sample excluding SNOTEL and leave-one-parent-out sensitivity. Do not select the best scale or issue new confirmatory p-values.
+Omit the second path for just the original M1 study. This leaves existing follow-up tables untouched. Run [figure.py](figure.py) on its own to redraw the original figure without private data. The [entry point](__main__.py) passes the station, day and summer tables in memory. It replaces the six-script shell loop. Do not run the old loop with this version.

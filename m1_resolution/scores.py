@@ -1,9 +1,7 @@
 """Within-block contrasts on reported children and on identical fine supports."""
-from pathlib import Path
-import sys
 import numpy as np
 import pandas as pd
-from maps import block,SIZES,STEPS,TEXAS,save
+from maps import block,SIZES,STEPS,TEXAS
 
 K = ['cell','network','year','metric']
 DAY = K+['group','day']
@@ -12,8 +10,7 @@ MOM = ['yy','xx','xy','mse']
 COUNTS = ['children','pixel_days','station_days']
 
 
-def pixel_data(b):
-    t = pd.read_csv(b/'matched_private.csv.gz')
+def pixel_data(t):
     values = ['observed']+[f'x{k}' for k in SIZES]
     z = t.groupby(K+['day','pixel'],as_index=False)
     px = z[values].mean()
@@ -55,8 +52,7 @@ def daily(t,kind,coarse,fine):
     return out.assign(design=kind,coarse=coarse,fine=fine)
 
 
-def main(b):
-    px = pixel_data(b)
+def comparisons(px):
     tables = []
     for coarse,fine in STEPS:
         t = child_rows(px,coarse,fine)
@@ -74,12 +70,9 @@ def main(b):
     g['sample'] = np.where(g.cell==TEXAS,'Texas','external')
     assert not g.duplicated(DAY+['design','coarse','fine']).any()
     assert g.notna().all().all()
-    g.to_csv(b/'daily_private.csv.gz',index=False)
-    h = g.groupby(['sample','design','metric','coarse','fine']+['cell','network','year','group'],as_index=False)
-    units = h.agg({'day':'size',**dict.fromkeys(COUNTS,'sum'),**dict.fromkeys(MOM,'mean')})
-    units.to_csv(b/'units_private.csv',index=False)
-    print('Matched daily comparisons',len(g),'block-summers',len(units))
+    return g
 
 
-if __name__=='__main__':
-    main(Path(sys.argv[1]))
+def summers(g):
+    h = g.groupby(['sample','design','metric','coarse','fine','cell','network','year','group'],as_index=False)
+    return h.agg({'day':'size',**dict.fromkeys(COUNTS,'sum'),**dict.fromkeys(MOM,'mean')})

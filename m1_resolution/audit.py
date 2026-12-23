@@ -1,7 +1,5 @@
 """Recompute the main spatial contrasts and probability tests from source arrays."""
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
-import sys
 import numpy as np
 import pandas as pd
 from maps import HERE,OUT,TEXAS,STEPS,save
@@ -87,7 +85,7 @@ def tail(x):
     return np.mean(sums<=abs(x).sum()*5.e-13)
 
 
-def main(b):
+def verify(b,units):
     meta = pd.read_csv(OUT/'coverage.csv')
     audits,stats = [],[]
     with ThreadPoolExecutor(4) as pool:
@@ -96,7 +94,7 @@ def main(b):
             stats.extend(vals)
     save('audit',audits)
     t = pd.DataFrame(stats)
-    u = pd.read_csv(b/'units_private.csv').query("design=='nested' and sample=='external' and metric=='level'")
+    u = units.query("design=='nested' and sample=='external' and metric=='level'")
     key = ['cell','year','fine','group']
     old = u.set_index(key).sort_index()
     direct = t.set_index(key).sort_index()
@@ -122,6 +120,14 @@ def main(b):
                                    old[['rmse','skill','pixel_days','station_days']],rtol=0,atol=1.e-10)
     print(len(audits),'map archives,',len(t),'block-summers, six historical scores and all raw p-values verified')
 
-
-if __name__=='__main__':
-    main(Path(sys.argv[1]))
+def controls():
+    """Known contrasts, with arbitrary block-wide shifts on each date."""
+    from inference import statistics
+    from scores import daily, keep, MOM
+    t = pd.DataFrame(dict(observed=[.1,.3]*60,child=[1,2]*60,day=np.repeat(np.arange(60),2),
+                          group=0,cell=1,network='test',year=2023,metric='level',station_days=1,pixel_days=1))
+    assert len(keep(t,2))==120 and keep(t.iloc[:-1],2).empty
+    for scale,r,skill in [(1,1,1),(0,np.nan,0),(-1,-1,-3),(2,1,0)]:
+        t['x3'] = scale*t.observed+.005*t.day
+        values = daily(t,'nested',9,3)[MOM].mean().to_numpy()
+        np.testing.assert_allclose(statistics(values),[r,skill],rtol=0,atol=1e-13,equal_nan=True)

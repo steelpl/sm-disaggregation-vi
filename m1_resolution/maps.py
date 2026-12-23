@@ -1,7 +1,6 @@
 """Aggregate complete 1 km M1 state fields first, then sample the resulting maps."""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-import sys
 import numpy as np
 import pandas as pd
 
@@ -15,7 +14,7 @@ DAYS = pd.date_range('2021-01-01','2024-09-30')
 
 def save(key,rows):
     OUT.mkdir(exist_ok=True)
-    pd.DataFrame(rows).to_csv(OUT/f'{key}.csv',index=False,float_format='%.12g')
+    pd.DataFrame(rows).to_csv(OUT/f'{key}.csv',index=False,float_format='%.12g',lineterminator='\n')
 
 
 def block(p,k):
@@ -23,7 +22,8 @@ def block(p,k):
 
 
 def fields(x):
-    assert x.ndim==2 and x.shape[1]==1296 and np.isfinite(x).all()
+    if x.ndim!=2 or x.shape[1]!=1296 or not len(x) or not np.isfinite(x).all():
+        raise ValueError('Expected a finite daily series with 36 by 36 pixels per day')
     return {k:x.reshape(-1,36//k,k,36//k,k).mean((2,4)).reshape(len(x),-1) for k in SIZES}
 
 
@@ -98,7 +98,7 @@ def texas(b):
     return z,log
 
 
-def main(b):
+def collect(b):
     b.mkdir(exist_ok=True,parents=True)
     tab = pd.read_csv(b.parent/'m2_transfer'/'inventory_private.csv')
     jobs = [(b,c,g.network.iloc[0]) for c,g in tab.groupby('cell')]
@@ -108,17 +108,12 @@ def main(b):
         for x,log in pool.map(external,jobs):
             rows.append(x)
             maps.append(log)
-            print(log['cell'],log['valid_days'],flush=True)
     x,log = texas(b)
     rows.append(x)
     maps.append(log)
     all_sites = pd.concat(rows,ignore_index=True)
     assert not all_sites.duplicated(['cell','station','year','day','metric']).any()
     assert all_sites.notna().all().all()
-    all_sites.to_csv(b/'matched_private.csv.gz',index=False)
     save('coverage',maps)
-    print('Maps, targets and matched station series ready',len(all_sites))
-
-
-if __name__=='__main__':
-    main(Path(sys.argv[1]))
+    print(len(maps),'maps and',len(all_sites),'matched station records')
+    return all_sites

@@ -1,7 +1,5 @@
 """Weighted paired tests for additional spatial information and lower error."""
 from functools import lru_cache
-from pathlib import Path
-import sys
 import numpy as np
 import pandas as pd
 from maps import save,STEPS
@@ -122,9 +120,7 @@ def compare_maps(units):
     return rec
 
 
-def main(b):
-    units = pd.read_csv(b/'units_private.csv',converters={k:float for k in MOM})
-    daily = pd.read_csv(b/'daily_private.csv.gz',converters={k:float for k in MOM})
+def report(units,daily):
     meta = units[units.design.isin(['nested','three','within9'])]
     tests,rows,subs,omit,individual,blocks_out = [],[],[],[],[],[]
     for key,t in meta.groupby(KEYS):
@@ -165,7 +161,3 @@ def main(b):
     save('blocks',blocks_out)
     save('matched',compare_maps(units))
     print(main[['coarse','fine','parents','r','skill','holm_info','holm_mse']].to_string(index=False))
-
-
-if __name__=='__main__':
-    main(Path(sys.argv[1]))

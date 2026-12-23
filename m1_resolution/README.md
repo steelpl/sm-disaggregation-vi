@@ -1,51 +1,57 @@
-# Spatial detail in one M1 soil moisture field
+# What does a 3 km soil moisture map add?
 
-**The 3 km aggregates captured a weak, reproducible pattern within 9 km blocks.** The 1 km field supplied no detectable additional detail inside 3 km blocks in the sampled regions. None of the three refinements significantly lowered spatial mean squared error (MSE) in the primary tests. These results support studying the 3 km component. They do not establish 3 km as an accurate resolution for absolute moisture maps.
+**Keep the 36 km reference for moisture levels.** Adding 3 km detail to a daily 9 km background reduced error within tiles but increased error between tiles at the sampled locations. Across those locations, spatial RMSE rose from 0.05866 to 0.06017 m³/m³. The evidence leaves the true size and sign of the effect uncertain.
 
-[Analysis plan](PROTOCOL.md) · [Methods and reproduction](METHODS.md) · [Primary results](results/primary.csv)
+[Original protocol](PROTOCOL.md) · [Methods and reproduction](METHODS.md) · [Summary tables](results)
 
-![Spatial contrast correlations and spatial error reductions for 9, 3 and 1 km cells inside successively smaller blocks](results/comparison.png)
+## Does a finer grid help at the same places?
 
-## What each scale adds
+We averaged one daily water balance field (M1) driven by 1 km MRMS rainfall. All maps preserve the same 36 km mean from PGMN gap-filled SMAP. The comparison below keeps the same dates and reporting pixels across at least two occupied 9 km tiles per day in 12 non-Texas 36 km cells, with 2,623 parent-days and 12,931 station-days in June to September 2023 and 2024. Spatial RMSE (m³/m³) removes each day's mean error over reporting pixels in the parent.
 
-We averaged the same archived M1 map driven by 1 km MRMS over all 9 or 81 equal-area pixels per 3 or 9 km cell. The [original rainfall-resolution comparison](../texas_m1/README.md) changed the forcing before running the WBM. The present calculation changes only the output resolution. It retains the 36 km PGMN-filled SMAP mean.
-
-We compared morning moisture with quality-controlled 5 cm ISMN observations in June to September 2023 and 2024 outside Texas. Each row tests contrasts among at least two reporting children in the same larger block on the same day. Each block needs 60 eligible days per summer. Estimates and observations are centred separately within that block. Parent counts refer to distinct 36 km cells.
-
-| Refinement | Parents | Block-days | Contrast r [95% interval] | Adjusted p for positive association | MSE reduction [95% interval] | Adjusted p for lower MSE |
-|---|---:|---:|---:|---:|---:|---:|
-| 36 to 9 km | 12 | 2,623 | 0.076 [−0.050, 0.217] | 0.2871 | −5.60% [−13.32, +3.38] | 1.0000 |
-| 9 to 3 km | 18 | 3,988 | **0.224 [0.110, 0.348]** | **0.0076** | +5.04% [−1.17, +9.81] | 0.2360 |
-| 3 to 1 km | 6 | 1,325 | −0.112 [−0.456, 0.142] | 0.7188 | −13.52% [−58.41, +1.67] | 1.0000 |
-
-Positive skill means a smaller spatial MSE on identical children. The [parent-level estimates](results/parents.csv) receive equal weight. Intervals use 5,000 whole-parent resamples. One-sided sign-flip tests adjust for the three scales by Holm separately for association and error reduction. Dates within each parent are kept together. The three steps test different spatial bands and partly different sites. A weak coarse-scale result can coexist with a local association.
-
-## How stable is the 3 km result?
-
-- [Years and networks](results/subsets.csv). The contrast correlations were 0.163 in 2023 and 0.264 in 2024. Thirteen of 18 parents were in SNOTEL. [Excluding SNOTEL](results/sensitivity.csv) left five parents with r = 0.266 and an MSE reduction of −0.89%.
-- [Influence](results/omissions.csv). Omitting one parent at a time gave correlations of 0.189 to 0.248. Thirteen parents had a positive cross product and twelve had lower MSE. [Resampling parents and 30-day blocks](results/blocks.csv) gave an interval of 0.076 to 0.391 for the correlation and −2.61% to +12.42% for the MSE reduction.
-- [Spatial dependence](results/regional.csv). Giving connected neighbouring parents the same sign changed the adjusted 3 km p-value to 0.0183. The 9 km p-value changed from 0.2871 to 0.0088 under this alternative grouping, so the evidence for 9 km depends on the assumed independent units. The 1 km result remained inconclusive.
-- [Ground coverage](results/sampling.csv). At 3 km, 7,419 of 8,092 observed cell-days (91.7%) relied on one station. On 97.1% of evaluated 9 km block-days, only two 3 km cells reported. The three-child sensitivity left a single 36 km parent. At 1 km every qualifying block-day had two children. These data cannot verify full area means or rule out local information in other landscapes.
-
-## All maps at the same stations and dates
-
-This comparison centres over the entire 36 km parent and samples every map at the same 1 km reporting pixels. Requiring at least two occupied 9 km blocks left 12 parents, 2,623 parent-days and 12,931 station-days.
-
-| Output | Spatial RMSE (m³/m³) | MSE reduction vs uniform |
+| Map | Spatial RMSE | Spatial MSE reduction vs uniform |
 |---|---:|---:|
 | Uniform 36 km | 0.05964 | Reference |
-| 9 km | 0.06101 | −4.63% |
-| 3 km | 0.06134 | −5.78% |
-| 1 km | 0.06165 | −6.84% |
+| M1 at 9 km | 0.06101 | −4.63% |
+| M1 at 3 km | 0.06134 | −5.78% |
+| M1 at 1 km | 0.06165 | −6.84% |
+| Daily L4 at 9 km, shifted to the parent mean | 0.05866 | +3.26% |
+| Same L4 background plus M1 detail at 3 km | 0.06017 | −1.77% |
 
-The [matched comparisons](results/matched.csv) measure performance across the whole parent. The 3 km association in the first table measures only differences inside a 9 km block. A local pattern cannot by itself correct an error in the larger block's mean. The wider matched sample of 22 parents also showed no improvement over uniform. [Direct comparisons at each grid size](results/area.csv) likewise gave no clear MSE improvement. Only two parents supplied [common days for all three nested steps](results/overlap.csv) under the 60-day rule.
+The [first four maps](results/matched.csv) come from the original study. The [L4 comparisons](results/backgrounds.csv) are exploratory. Relative to uniform, L4 alone gave a 95% interval of −10.83% to +12.80% for spatial MSE reduction. When retaining the mean error, RMSE was 0.08957 m³/m³ for uniform, 0.08987 for L4 alone and 0.09008 for the combination.
 
-## Other targets and Texas
+**Adding 3 km detail to L4 increased spatial MSE by 5.20%** (95% interval for the increase −1.10% to +12.31%). It helped in six of 12 parents. MSE rose 11.08% in 2023 and fell 0.86% in 2024. Excluding SNOTEL left three SOILSCAPE parents and reversed the sign.
 
-[Secondary contrasts](results/contrasts.csv) at 3 km gave r = 0.164 for anomalies relative to the previous summer and 0.289 for daily changes. MSE reductions were −0.44% and +3.11%. Inside 3 km blocks, the 1 km daily-change correlation was 0.122, with a 30-day block interval of −0.044 to 0.294. These checks do not establish a finer resolution.
+The M1 increment is the 3 km value minus the enclosing 9 km value. It averages to zero over every complete 9 km tile. It need not average to zero over the few pixels with stations. On that sampled support, the increment reduced within-tile error by 1.30 percentage points of reference MSE and increased between-tile error by 6.50 points. The two contributions explain the net increase.
 
-In the separate Texas TxSON parent, summer 2022 showed a strong 9 km result (r = 0.541, MSE reduction 23.29%). The finer steps increased MSE by 17.03% at 3 km and 7.93% at 1 km. Texas describes one parent and does not enter the external tests.
+The [unclipped combination](results/bounds.csv) gave 500 negative values among 793,152 grid-days. Excluding entire parent-days where either L4-based map crossed the original water balance bounds left 2,484 parent-days. The MSE increase was 5.44%. These additive maps are diagnostic.
 
-## Verification
+## Where is the local signal?
 
-The [aggregation audit](results/audit.csv) independently recomputed block means from all M1 pixels and the primary scores from pairwise station-derived differences in 71 block-summers. It reproduced all raw p-values and six earlier M1 comparisons. The [archived maps](results/coverage.csv) cover 5,508 valid external parent-days plus 122 Texas days. Rerunning the complete analysis reproduced all 24 map files and 15 aggregate result files byte for byte. Grids and station records remain on the remote research drive.
+The [original tests](results/primary.csv) compare reporting children inside a larger block on the same morning. Here the 3 km step requires two reporting children inside a 9 km tile. This selects a different sample from the whole-map comparison above. Positive MSE reduction favours the finer grid. The two p-values test, respectively, positive association and lower error. Each family uses a separate Holm adjustment across three scales.
+
+| Step | Parents | Block-days | Spatial r | Adjusted p | MSE reduction [95% interval] | Adjusted p |
+|---|---:|---:|---:|---:|---:|---:|
+| 36 to 9 km | 12 | 2,623 | 0.076 | 0.2871 | −5.60% [−13.32%, +3.38%] | 1.0000 |
+| 9 to 3 km | 18 | 3,988 | 0.224 | 0.0076 | +5.04% [−1.17%, +9.81%] | 0.2360 |
+| 3 to 1 km | 6 | 1,325 | −0.112 | 0.7188 | −13.52% [−58.41%, +1.67%] | 1.0000 |
+
+Only [two parents](results/overlap.csv) supported all three steps on common dates. In the [3 km sample](results/sampling.csv), 7,419 of 8,092 reporting child-days relied on one station. The separate [Texas test](results/contrasts.csv) covered one parent in 2022. Compare the [original forcing experiment](../texas_m1/README.md) for changes to rainfall resolution.
+
+## Does the day matter?
+
+On the same 3,988 block-days inside 9 km tiles, [last summer's mean M1 pattern](results/timing.csv) reduced spatial MSE by 5.24% relative to a uniform tile. The daily pattern reduced it by 5.04%. Daily M1 beat the fixed pattern in eight of 18 parents. The paired reduction relative to the fixed pattern was −0.22% [−6.10%, +6.01%]. This interval allows both improvement and deterioration.
+
+Daily M1 placed a child on the correct side of the reporting mean 57.6% of the time, versus 52.1% for the prior pattern. The 95% interval for this difference spans −4.7 to +15.5 percentage points. Under the original weights, 64.6% of the model-observation cross product persisted in expectation after shuffling model dates within each summer and identical station set. This share describes the cross product only.
+
+Requiring at least two occupied 1 km pixels per reporting 3 km child for 60 days left one block-summer. In those 118 days the fixed pattern got the order right 117 times and daily M1 79 times. One example cannot identify an effective resolution elsewhere.
+
+<details>
+<summary>Uncertainty and verification</summary>
+
+Intervals resample whole 36 km parents 5,000 times. [Neighbouring-parent groups](results/regional.csv) changed the adjusted 9 km association p-value from 0.2871 to 0.0088 and the 3 km p-value to 0.0183. The 9 km inference depends on the grouping. [Time blocks](results/blocks.csv), [years and networks](results/subsets.csv), [parent omissions](results/omissions.csv), [alternative samples](results/sensitivity.csv) and [cell averages](results/area.csv) document other sensitivities.
+
+The [audit](results/audit.csv) checks all [24 map archives](results/coverage.csv), 71 block-summers, six historical scores and the original sign-flip probabilities. Raw observations and maps stay on the research drive.
+
+![Original nested spatial tests and uncertainty](results/comparison.png)
+
+</details>

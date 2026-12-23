@@ -1,11 +1,9 @@
 """Exploratory checks of regional dependence and changing support across scales."""
-from pathlib import Path
-import sys
 import numpy as np
 import pandas as pd
-from inference import exact,holm,statistics,parents
-from maps import save
-from scores import MOM,UNIT,COUNTS
+from inference import exact,holm,statistics,parents,summary
+from maps import save,STEPS,TEXAS
+from scores import MOM,child_rows,daily,keep,DAY,summers
 
 
 def components(cells,radius):
@@ -65,11 +63,7 @@ def same_days(d):
     save('overlap',rows)
 
 
-def sampling(b):
-    from scores import pixel_data,child_rows,daily,keep,DAY
-    from maps import STEPS,TEXAS
-    from inference import summary
-    q = pixel_data(b)
+def sampling(q):
     px = q[(q.cell!=TEXAS)&(q.metric=='level')]
     support,full = [],[]
     for p,k in STEPS:
@@ -78,20 +72,16 @@ def sampling(b):
         support.append(dict(coarse=p,fine=k,child_days=len(t),one_station=(t.station_days==1).sum(),
                        one_pixel=(t.pixel_days==1).sum(),block_days=len(n),two_children=(n==2).sum()))
         d = daily(keep(child_rows(px,36,k),2),'area',36,k)
-        z = d.groupby(UNIT,as_index=False).agg({'day':'size',**dict.fromkeys(COUNTS,'sum'),
-                                                  **dict.fromkeys(MOM,'mean')})
-        full.append(dict(fine=k,**summary(z)))
+        full.append(dict(fine=k,**summary(summers(d.assign(sample='external')))))
     save('sampling',support)
     save('area',full)
 
 
-def main(b):
-    u = pd.read_csv(b/'units_private.csv',converters={k:float for k in MOM})
-    d = pd.read_csv(b/'daily_private.csv.gz',converters={k:float for k in MOM})
+def report(px,u,d):
     def subset(t):
         return t[(t.design=='nested')&(t.metric=='level')&(t['sample']=='external')]
     t = subset(u)
-    sampling(b)
+    sampling(px)
     clustered(t)
     same_days(subset(d))
     rows = []
@@ -106,7 +96,3 @@ def main(b):
                              r=float(r),skill=s))
     save('sensitivity',rows)
     print('Spatial dependence and matched-date checks complete')
-
-
-if __name__=='__main__':
-    main(Path(sys.argv[1]))
