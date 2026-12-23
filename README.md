@@ -77,6 +77,8 @@ Data files (`*.mat`, `*.tif`) are not versioned.
 
 [**Geographic transfer of M2 beyond Texas**](m2_transfer/README.md) tests the fixed depth rule in 2023 and 2024. The two tiles with at least three reporting pixels and complete soil maps favoured different models. The broader result was sensitive to one SNOTEL parent.
 
+[**Apparent depth from isolated storms**](event_depth/README.md) compares 801 station events with the M2 depth rule. Signed responses to rain showed moderate persistence. SoilGrids did not reliably explain apparent depth. M2 improved daily station changes but showed no clear spatial advantage over M1.
+
 ## Reference publication
 
 Please cite the paper above when using this code.
