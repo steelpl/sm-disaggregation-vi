@@ -1,0 +1,7 @@
+# Additional checks chosen after screening inputs and before scoring
+
+The [original criteria](PROTOCOL.md) stand. We found two limitations by examining maps and valid counts. Keep the following analyses separate.
+
+1. In four parents, SoilGrids has 1 to 3 unmapped pixels out of 1,296. All their station pixels have soil data. Exclude these parents from the complete-map results. Show an expanded sample using the existing [parent-mean convention](../simple_offsets/predict.py) when at least 99% of the map and every sampled pixel are valid. An unsupported pixel receives unit gain. This permits a check at the three-pixel SNOTEL site. Also report results confined to these supplemental parents.
+2. Neither complete-map three-pixel tile has three stations in distinct pixels with 60 matched observations in the immediately preceding summer. Keep that anomaly result empty. In addition, assess departures from all available earlier summers back to 2022 with the same 60-day minimum at each station, and report how many sites qualify. Keep the same dates for the paired station and model averages in this additional analysis. For the full level sample, separate time-mean and time-varying errors as a descriptive check, using the evaluation observations only to decompose errors.
+3. One cell has a reference deficit near zero in part of its soil map. Keep all positive-deficit cells without capping their response depths. Report extremes and sensitivity to leaving out each parent.
