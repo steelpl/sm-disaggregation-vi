@@ -1,0 +1,16 @@
+# Apparent depth from independent storms
+
+Design fixed before inspecting moisture responses. Use all 23 external parents from [the previous M2 comparison](../m2_transfer/README.md) in June through September 2021 to 2024. Every sampled pixel has mapped retention. Include the four otherwise incomplete parent maps, where M2 already assigns mean retention to 1 to 3 unobserved pixels. Check the complete maps separately. No change to M1 or M2.
+
+## Rain-only selection
+
+Use six-hour MRMS MultiSensor Pass 2 totals ending at 05, 11, 17 and 23 UTC. A wet interval receives at least 0.5 mm. Join wet intervals unless separated by four or more consecutive subthreshold intervals. Use the complete span from the beginning of the first wet interval to the end of the last wet interval. Require at most 1 mm in each adjacent 24 h window. Require 5 to 30 mm over at most 24 h and both endpoints in the season. These are isolated windows at a pixel, with possible dependence between nearby sites. The population mainly represents moderate rainfall. Check a 3 to 50 mm, 48 h variant, a single six-hour window variant, lower antecedent wetness and a three-hour observation lag.
+
+Use quality G ISMN measurements at nominal 5 cm. Match the same sensor file across the endpoints. Average sensors within station. Require valid endpoints and at least 75% valid hourly coverage. Define $q=\Delta\theta/P$ including zeros and negative changes. Compute $Z_{\rm app}=P/\Delta\theta$ only for positive changes. Also check a minimum increase of 0.005. These are apparent response scales affected by losses, forcing errors and observation support.
+
+## Targets
+
+- Annual persistence. Require at least three eligible events per station and summer. Use the median signed gain and its reciprocal where positive. Pair adjacent years for the same stations. Report Spearman correlations, changes in magnitude and parent-cluster bootstrap intervals. Also inspect four-event and two-event minimums, same-parent order and matched prior-year prediction. Use station identity rather than substituting another station in the same pixel.
+- Soil relations. Give each sampled pixel one estimate by averaging station medians within pixel and year and taking the median over eligible years. Compare signed gain and positive annual depth summaries with SoilGrids 0 to 5 cm retention at 33 kPa, clay, sand, bulk density and the M2 prediction. Separate within-parent from pooled associations. Check relative gain and leave-one-parent sensitivity, especially cell 89184.
+- Prediction. Compare observed increments with $P/Z_0$, $P/Z_{M2}$ and, on past-data support, prior-year median gain times rain. Score without selecting positive responses. For spatial tests, use the same event clock across pixels within a 9 km tile. Use tile rainfall for segmentation and require locally qualifying rainfall on that clock. Compare 1 and 9 km rainfall. Also evaluate archived daily corrected M1 and M2 changes over the enclosing 11 UTC rainfall dates with corresponding native-time ISMN endpoints. Keep the pulse comparison distinct from the daily model.
+- Report 2023 and 2024 separately from the earlier period for model assessment. Earlier dates overlap PGMN training or validation. Cluster uncertainty by 36 km parent, with 5,000 paired replicates. No parameter tuning on test events.

@@ -1,0 +1,9 @@
+*
+!.gitignore
+!*.md
+!*.py
+!*.m
+!results/
+!results/*.csv
+!results/*.png
+*_private.*
