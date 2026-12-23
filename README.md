@@ -73,6 +73,8 @@ Data files (`*.mat`, `*.tif`) are not versioned.
 
 [**Texas M1 water balance at 1 km**](texas_m1/README.md) applies the archived 36 km WBM parameters to 1,296 cells. Averaging MRMS to 9 km gave the lowest spatial error across the parent. Within 9 km tiles, 1 km rainfall increased spatial MSE by 4.79% relative to 9 km rainfall.
 
+[**Texas M2 with variable WBM response depth**](texas_m2/README.md) uses one SoilGrids map. Spatial MSE across the parent fell by 2.16% with 9 km rain and 3.27% with 1 km rain relative to M1. Within 9 km tiles, both paired intervals included zero.
+
 ## Reference publication
 
 Please cite the paper above when using this code.
