@@ -81,6 +81,8 @@ Data files (`*.mat`, `*.tif`) are not versioned.
 
 [**One spatial multiplier fitted in Texas**](common_alpha/README.md) tests a fixed correction in 21 other 36 km cells. The correction reduced station-level daily change errors but did not improve the spatial distribution of moisture levels over M1.
 
+[**Spatial detail in M1 at 1, 3 and 9 km**](m1_resolution/README.md) tests one moisture field at multiple resolutions. The 3 km contrasts inside 9 km blocks correlated with ISMN observations. No refinement significantly reduced spatial MSE in the primary tests.
+
 ## Reference publication
 
 Please cite the paper above when using this code.
