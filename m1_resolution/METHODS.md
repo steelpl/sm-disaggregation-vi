@@ -54,3 +54,13 @@ foreach ($step in 'maps','scores','inference','robustness','audit','figure') {
     if ($LASTEXITCODE -ne 0) { throw $step }
 }
 ```
+
+## Follow-up design after the original scale test
+
+The [original protocol](PROTOCOL.md) and its two families of tests stay fixed. The following checks were chosen after seeing the M1 results. They are exploratory. Sites overlap earlier studies. We use no fitted coefficient, station calibration, clipping or parameter feedback.
+
+**Does matching the day matter?** Retain the 9 to 3 km primary sample. Within each 9 km block and summer, group days with exactly the same reporting stations. Centre model and observation over reporting children on each day. Split each centred vector into its mean for this group and departures from that mean. Under the original weights their cross products add exactly. The mean component is the expected cross product if we permute the model dates within each group. A one-day group contributes only to this component. Repeat on sets with at least 60 identical-coverage days as a sensitivity check. Report both the association and the MSE change. This uses the same summer to describe timing, so it cannot serve as a forecast.
+
+**Does changing the 9 km background help?** Use the fixed US 13:30 UTC SPL4SMGP.008 archive, June to September 2023 and 2024, and the grid convention in [L4 recovery](../l4_recovery/METHODS.md). Require 16 valid children. Restrict all maps to the same remaining days and station pixels. Apply the original common-sample rules again. Report lost coverage. For the uniform parent, M1 at 9 km and daily L4 recentered on the parent, compare each background with and without the same M1 increment (3 km minus enclosing 9 km). The M1 pair recovers the published 9 and 3 km fields. Check conservation over all 144 children, physical range, invariance of within-tile contrasts, and agreement with overlapping L4 extractions.
+
+The primary practical comparison is the combined map versus the recentered L4 background alone. Also compare both against the uniform parent and the combination against M1 at 3 km. Score spatial MSE over reporting 1 km pixels after removing the parent-day mean on that support. Show uncentred RMSE separately. Keep equal parent and summer weights and paired 95% intervals from the same 5,000 parent draws. Report both summers, a sample excluding SNOTEL and leave-one-parent-out sensitivity. Do not select the best scale or issue new confirmatory p-values.
