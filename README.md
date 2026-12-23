@@ -71,6 +71,8 @@ Data files (`*.mat`, `*.tif`) are not versioned.
 
 [**Spatial agreement of ISMN soil moisture anomalies at 1, 3 and 9 km**](anomaly_support/README.md) compares daily departures from each group's historical summer mean. At 1 km, spatial agreement rose from 50.0% to 58.2% across nine pairs. Excluding three pairs sharing a constant series reduced the gain to 0.5 percentage points.
 
+[**Texas M1 water balance at 1 km**](texas_m1/README.md) applies the archived 36 km WBM parameters to 1,296 cells. Averaging MRMS to 9 km gave the lowest spatial error across the parent. Within 9 km tiles, 1 km rainfall increased spatial MSE by 4.79% relative to 9 km rainfall.
+
 ## Reference publication
 
 Please cite the paper above when using this code.

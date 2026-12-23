@@ -1,0 +1,7 @@
+__pycache__/
+*.mat
+*.npz
+*.gz
+*.stm
+*_private.*
+*.log
