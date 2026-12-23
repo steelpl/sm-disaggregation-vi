@@ -75,6 +75,8 @@ Data files (`*.mat`, `*.tif`) are not versioned.
 
 [**Texas M2 with variable WBM response depth**](texas_m2/README.md) uses one SoilGrids map. Spatial MSE across the parent fell by 2.16% with 9 km rain and 3.27% with 1 km rain relative to M1. Within 9 km tiles, both paired intervals included zero.
 
+[**Geographic transfer of M2 beyond Texas**](m2_transfer/README.md) tests the fixed depth rule in 2023 and 2024. The two tiles with at least three reporting pixels and complete soil maps favoured different models. The broader result was sensitive to one SNOTEL parent.
+
 ## Reference publication
 
 Please cite the paper above when using this code.
