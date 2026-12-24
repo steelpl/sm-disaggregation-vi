@@ -2,7 +2,7 @@
 
 **Keep the 36 km reference for moisture levels.** Adding 3 km detail to a daily 9 km background reduced error within tiles but increased error between tiles at the sampled locations. Across those locations, spatial RMSE rose from 0.05866 to 0.06017 m³/m³. The evidence leaves the true size and sign of the effect uncertain.
 
-[Original protocol](PROTOCOL.md) · [Methods and reproduction](METHODS.md) · [Summary tables](results)
+[Station splits and date control](SUPPORT.md) · [Original protocol](PROTOCOL.md) · [Methods and reproduction](METHODS.md) · [Summary tables](results)
 
 ## Does a finer grid help at the same places?
 

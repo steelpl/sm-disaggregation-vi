@@ -1,4 +1,48 @@
-# Can two independent sets of locations resolve the same spatial contrast?
+# Do different stations agree on which cell is wetter today?
+
+**At 3 km, agreement was 65.35% on the same morning and 64.64% after permuting dates.** Four regions qualified. Only Texas had a comparable set of model estimates at all three resolutions. Treat that result as a single development case.
+
+![Date control and same-station model comparison](results/split_evidence.png)
+
+## What the ground observations support
+
+[ISMN](https://doi.org/10.5194/hess-25-5749-2021) provided 2,709 nominal 5 cm records at 1,727 distinct network locations in 906 parent cells. The three strict tests used 21 distinct 36 km cells from 13 networks in total. Each estimate gives equal weight to 36 km cells. Repeated observations of one pair do not make additional regional replicates.
+
+| Child inside block | 36 km cells | Pair-days | Same date | Permuted dates | Difference in percentage points [95% interval] |
+|---|---:|---:|---:|---:|---:|
+| 9 km inside 36 km | 14 | 26,663 | 54.78% | 54.75% | +0.03 [−0.77, +0.74] |
+| 3 km inside 9 km | 4 | 5,419 | 65.35% | 64.64% | +0.72 |
+| 1 km inside 3 km | 7 | 2,776 | 54.82% | 55.61% | −0.79 [−4.41, +1.79] |
+
+[Reference estimates](results/split_reference.csv) · [Regions and coverage](results/split_reference_sites.csv) · [Selection checks](results/split_checks.csv) · [First 30 mornings as the reference](results/split_timing.csv)
+
+For each disjoint assignment let a and b be the daily signs of the two contrasts. Same-day agreement is (1 + mean(ab))/2. Its exact expectation under permutation within the quartet and summer is (1 + mean(a) mean(b))/2. A tie receives half credit. This comparison cannot detect a change in magnitude if a sample always ranks the same cell wetter. The date control is descriptive.
+
+The 3 km test outside the M1 archive covered Berlin and MySMNet, with 483 pair-days. FMI had no qualifying common morning. The `new` subset excludes M1 plus parents listed in the earlier soil-offset, radar holdout, physical order, station split and independent-recovery panels. This is a panel-membership check. A site can appear in earlier inventories. MySMNet in 2015 supplied the only 3 km case outside these panels and had no overlapping M1 reconstruction. No geographically new model validation was possible.
+
+## What the maps support
+
+[Paired model errors](results/split_model.csv) · [Individual regions](results/split_model_sites.csv) · [Same locations and dates](results/split_common.csv)
+
+In each of three 9 km regions, daily M1 outperformed the preceding summer's pattern. Only two also beat a uniform field. At 3 km both regions favoured the preceding summer's pattern. At 1 km the preferred model varied with the chosen positions. Model comparisons use the archived morning overpass clock. The ground-only analysis uses the nearest hour to 06:00 local solar time. Counts can differ.
+
+In Texas the [common comparison](results/split_common.csv) takes the union of qualifying 1 km pixels across the three bands. It requires all 18 stations in those 16 pixels to report on the same mornings. On 118 such mornings in 2022, the 9 km map reduced spatial MSE by 9.85% relative to uniform. The 3 km and 1 km maps increased it by 11.83% and 21.12%. This compares daily fields centred over the same reporting pixels across the whole parent. The nested tests evaluate only one spatial band at a time.
+
+## Reproduction
+
+Use the existing NumPy, pandas and Matplotlib environment at the repository root. The command uses the private `physical_order`, `scale_support`, `simple_offsets`, `s1_holdout`, `independent_recovery`, `m2_transfer` and `texas_m1` archives. [Raw station audit](../scale_support/raw_check.py) and [input construction](../scale_support/METHODS.md) document the upstream files.
+
+```powershell
+$py = 'C:\Users\WBD1\Documents\WD\sm-disaggregation-vi\.venv\Scripts\python.exe'
+$env:OPENBLAS_NUM_THREADS = '1'
+& $py -B m1_resolution\check_support.py 'Z:\Data_mat\SM_Disaggregation_VI'
+```
+
+[check_support.py](check_support.py) runs the [analysis](support.py), enumerates candidate intersections, tests the date expectation against all pairings of days, and creates the figure. [plot_support.py](plot_support.py) only needs the tables. All seven CSV files and the PNG reproduced byte for byte. No gridded inputs, station readings or location identifiers of individual stations are committed.
+
+The following design was recorded at commit `8215df8`. The station-level 1 km model test was added after matching all station coordinates. The common Texas comparison, alternative station choices and chronological baseline were also exploratory. The chronological baseline subtracts each position's first 30 valid common mornings and scores the remaining mornings. In the tables, `agreement` and `varying` are the normalised products before and after summer centring. The four `gain_view` columns use individual combinations of station positions, with the daily model compared to the previous summer. The `pooled` columns average the two sampled contrasts before scoring. The `prior_skill` and `daily_skill` columns instead average their losses. All model skills are fractions.
+
+## Original design
 
 Design recorded on 24 December 2026 after inspecting the network geometry and earlier M1 results, before computing the new comparisons. This is a retrospective study. The files derive from a common project archive.
 
